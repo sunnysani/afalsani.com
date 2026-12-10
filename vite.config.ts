@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
 import { headTags, site, sitemapXml } from './src/seo.ts'
+import { renderNotFound } from './src/notFound.ts'
 import { renderDocs } from './src/work/api/docs.ts'
 import { openapiJson } from './src/work/api/openapi.ts'
 
@@ -12,6 +13,10 @@ import { openapiJson } from './src/work/api/openapi.ts'
  * what the public page ships.
  */
 const isWorkPage = (path: string) => path.startsWith('/work/')
+
+/** The one font file every visitor needs, as named in this build's output. */
+const brandFont = (bundle: Record<string, unknown> = {}) =>
+  Object.keys(bundle).find((file) => /plus-jakarta-sans-latin-wght-normal-.*\.woff2$/.test(file))
 
 /**
  * Fills <head> from src/seo.ts — title, description, Open Graph, Twitter card,
@@ -33,9 +38,7 @@ function seoHead(): Plugin {
 
         // Preload the one font file every visitor needs, so text paints in the
         // brand typeface without waiting for the stylesheet to request it.
-        const font = Object.keys(ctx.bundle ?? {}).find((file) =>
-          /plus-jakarta-sans-latin-wght-normal-.*\.woff2$/.test(file),
-        )
+        const font = brandFont(ctx.bundle)
         if (font) {
           tags.unshift({
             tag: 'link',
@@ -60,6 +63,33 @@ function seoHead(): Plugin {
       // Client build only — the SSR pass writes to a throwaway directory.
       if (options.dir?.endsWith('dist-ssr')) return
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(buildDate) })
+    },
+  }
+}
+
+/**
+ * Writes 404.html (src/notFound.ts), the page the host is set to serve for
+ * addresses that do not exist. In dev it is rendered on request.
+ */
+function notFoundPage(): Plugin {
+  return {
+    name: 'not-found-page',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url?.split('?')[0] !== '/404.html') return next()
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(renderNotFound())
+      })
+    },
+    generateBundle(options, bundle) {
+      // Client build only — the SSR pass writes to a throwaway directory.
+      if (options.dir?.endsWith('dist-ssr')) return
+      const font = brandFont(bundle)
+      this.emitFile({
+        type: 'asset',
+        fileName: '404.html',
+        source: renderNotFound({ font: font && `/${font}` }),
+      })
     },
   }
 }
@@ -108,7 +138,7 @@ function workRoute(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seoHead(), workRoute()],
+  plugins: [react(), tailwindcss(), seoHead(), notFoundPage(), workRoute()],
   define: {
     // Lets the prerendered footer and the hydrating client agree on the year.
     __BUILD_YEAR__: new Date().getFullYear(),
