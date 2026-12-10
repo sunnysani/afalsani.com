@@ -1,36 +1,10 @@
 @import "tailwindcss";
 @import "@fontsource-variable/plus-jakarta-sans";
+@import "./theme.css";
 
-@theme {
-  /* Palette — pale, slightly cool paper; navy ink; one sea blue. Flat colour
-     only: no glows, no gradients. */
-  --color-bg: #f7fafc;
-  --color-bg-soft: #edf3f7;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f2f7fa;
-  --color-foreground: #0c2233;
-  --color-muted: #425b6b;
-  --color-faint: #567080;
-  --color-border: rgba(12, 34, 51, 0.1);
-  --color-border-strong: rgba(12, 34, 51, 0.2);
-
-  --color-primary: #0b6aa3;
-  --color-primary-strong: #08537f;
-  --color-primary-dim: rgba(11, 106, 163, 0.09);
-  --color-on-primary: #ffffff;
-
-  /* The sea itself — the wave layers, back to front, and the band they feed */
-  --color-sea-light: #b9deef;
-  --color-sea-mid: #5aacd6;
-  --color-sea: #0b6aa3;
-
-  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-mono: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-}
+/* The task tracker under src/work has its own stylesheet; keep its classes
+   out of the public bundle. */
+@source not "../work";
 
 * {
   box-sizing: border-box;

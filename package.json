@@ -5,14 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build && vite build --config vite.work.config.ts && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "emulators": "npx -y firebase-tools emulators:start --only auth,firestore --project demo-afalsani",
+    "dev:emulators": "vite --mode emulators",
+    "emulators:seed": "node scripts/seed-emulator.mjs",
+    "test:rules": "npx -y firebase-tools emulators:exec --only firestore --project demo-afalsani \"node --test tests/firestore.rules.test.mjs\""
   },
   "dependencies": {
+    "firebase": "^13.4.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.2.8",
     "@tailwindcss/vite": "^4.2.4",
     "@types/node": "^25.9.1",
