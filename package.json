@@ -10,6 +10,8 @@
     "emulators": "npx -y firebase-tools emulators:start --only auth,firestore --project demo-afalsani",
     "dev:emulators": "vite --mode emulators",
     "emulators:seed": "node scripts/seed-emulator.mjs",
+    "build:api": "vite build --config vite.functions.config.ts",
+    "test:api": "vite build --config vite.functions.config.ts && npx -y firebase-tools emulators:exec --only auth,firestore --project demo-afalsani \"node scripts/seed-emulator.mjs && node --test tests/api.test.mjs\"",
     "test:rules": "npx -y firebase-tools emulators:exec --only firestore --project demo-afalsani \"node --test tests/firestore.rules.test.mjs\""
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { DONE, STATUSES } from '../config'
+import { API_DOCS_PATH, DONE, STATUSES } from '../constants'
 import { GROUPS, compareTasks, groupOf } from '../dates'
 import type { GroupKey } from '../dates'
 import { useDraftsPending, useOnline } from '../sync'
@@ -72,10 +72,15 @@ export function Tracker() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-24">
-      <header className="flex items-center gap-3 py-4">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 py-4">
         <h1 className="text-lg font-bold tracking-tight">Work</h1>
         <SyncBadge unsynced={unsynced} />
-        <SignOut unsynced={unsynced} />
+        <div className="ml-auto flex items-center gap-2">
+          <a className="btn" href={API_DOCS_PATH} target="_blank" rel="noopener">
+            OpenAPI docs
+          </a>
+          <SignOut unsynced={unsynced} />
+        </div>
       </header>
 
       <main>
@@ -212,7 +217,7 @@ function SignOut({ unsynced }: { unsynced: boolean }) {
 
   if (confirming) {
     return (
-      <div role="alertdialog" aria-label="Sign out?" className="ml-auto flex items-center gap-2">
+      <div role="alertdialog" aria-label="Sign out?" className="flex items-center gap-2">
         <span className="text-xs font-semibold text-danger">Unsynced changes will be lost.</span>
         <button type="button" className="btn" autoFocus onClick={() => setConfirming(false)}>
           Stay
@@ -227,7 +232,7 @@ function SignOut({ unsynced }: { unsynced: boolean }) {
   return (
     <button
       type="button"
-      className="btn ml-auto"
+      className="btn"
       disabled={leaving}
       // Signing out wipes this device's copy, so ask before dropping unsent work.
       onClick={() => (unsynced ? setConfirming(true) : leave())}

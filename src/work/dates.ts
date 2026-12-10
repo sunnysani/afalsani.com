@@ -1,4 +1,4 @@
-import { DONE, TIME_ZONE } from './config'
+import { DONE, TIME_ZONE } from './constants'
 import type { Deadline, Task } from './types'
 
 const DAY = 86_400_000

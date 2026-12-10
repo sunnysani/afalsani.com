@@ -19,16 +19,8 @@ export const firebaseConfig = {
 /** The only account. Used for sign-in; never rendered. */
 export const OWNER_EMAIL = 'naufal.sani2001@gmail.com'
 
-/** "Today" and every deadline are read in this zone, wherever the device is. */
-export const TIME_ZONE = 'Asia/Jakarta'
-
-export const STATUSES = ['To do', 'In progress', 'In review', 'Blocked', 'Done'] as const
-export const DONE = 'Done'
-
-export const LINK_TYPES = ['PRD', 'TD', 'Jira', 'MR', 'Figma', 'Doc', 'Other'] as const
-
-/** Firestore collection holding the tasks. */
-export const TASKS = 'tasks'
+// Statuses, link types, the time zone and the collection name.
+export * from './constants'
 
 /**
  * Local development against the Firebase emulators (`pnpm emulators`), with a
