@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// The task tracker at /work has exactly one user. These rules are the real
+// protection: the password screen only decides what the page shows.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == 'IFwbZtXYkEePHJpRNnDZBPAClvw1';
+    }
+
+    match /tasks/{taskId} {
+      allow read, write: if isOwner();
+    }
+
+    // Everything else is closed to everyone, the owner included.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -5,6 +5,13 @@ import { resolve } from 'path'
 import { headTags, site, sitemapXml } from './src/seo.ts'
 
 /**
+ * The private task tracker lives at /work. This config serves it in dev; its
+ * production build is separate (vite.work.config.ts), so nothing here changes
+ * what the public page ships.
+ */
+const isWorkPage = (path: string) => path.startsWith('/work/')
+
+/**
  * Fills <head> from src/seo.ts — title, description, Open Graph, Twitter card,
  * canonical and JSON-LD — in both dev and build, and emits sitemap.xml. The
  * body is prerendered separately by scripts/prerender.mjs.
@@ -17,6 +24,9 @@ function seoHead(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
+        // /work is private and noindex; it carries its own minimal <head>.
+        if (isWorkPage(ctx.path)) return html
+
         const tags = headTags(buildDate)
 
         // Preload the one font file every visitor needs, so text paints in the
@@ -52,8 +62,35 @@ function seoHead(): Plugin {
   }
 }
 
+/**
+ * /work is `work/index.html`. Static hosts (and this repo's S3 website
+ * endpoint) redirect /work to /work/ on their own; Vite's dev and preview
+ * servers do not, so do it here.
+ */
+function workRoute(): Plugin {
+  const redirect = (
+    req: { url?: string },
+    res: { statusCode: number; setHeader(name: string, value: string): void; end(): void },
+    next: () => void,
+  ) => {
+    if (req.url?.split('?')[0] !== '/work') return next()
+    res.statusCode = 302
+    res.setHeader('Location', '/work/')
+    res.end()
+  }
+  return {
+    name: 'work-route',
+    configureServer(server) {
+      server.middlewares.use(redirect)
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(redirect)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seoHead()],
+  plugins: [react(), tailwindcss(), seoHead(), workRoute()],
   define: {
     // Lets the prerendered footer and the hydrating client agree on the year.
     __BUILD_YEAR__: new Date().getFullYear(),
