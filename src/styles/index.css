@@ -5,6 +5,8 @@
 /* The task tracker under src/work has its own stylesheet; keep its classes
    out of the public bundle. */
 @source not "../work";
+/* The 404 page carries its own inline styles. */
+@source not "../notFound.ts";
 
 * {
   box-sizing: border-box;
