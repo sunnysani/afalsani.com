@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { createHash } from 'crypto'
 import { resolve } from 'path'
+import { renderDocs } from './src/work/api/docs.ts'
+import { openapiJson } from './src/work/api/openapi.ts'
 
 /**
  * Emits /work-sw.js: a small service worker that precaches the tracker's page
@@ -46,6 +48,29 @@ function workServiceWorker(): Plugin {
         fileName: 'work-sw.js',
         source: serviceWorkerSource(version, precache),
       })
+    },
+  }
+}
+
+/**
+ * Publishes the tasks API reference as static files next to the tracker:
+ * /work/api/ (a readable page) and /work/api/openapi.json (the same thing for
+ * machines). Both are generated from src/work/api/openapi.ts.
+ */
+function apiDocs(): Plugin {
+  return {
+    name: 'work-api-docs',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const font = Object.keys(bundle).find((file) =>
+        /plus-jakarta-sans-latin-wght-normal-.*\.woff2$/.test(file),
+      )
+      this.emitFile({
+        type: 'asset',
+        fileName: 'work/api/index.html',
+        source: renderDocs({ font: font && `/${font}` }),
+      })
+      this.emitFile({ type: 'asset', fileName: 'work/api/openapi.json', source: openapiJson() })
     },
   }
 }
@@ -120,8 +145,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
 
+  // Only the tracker itself is served from the cache; other pages under /work
+  // (the API docs) go to the network as usual.
   if (request.mode === 'navigate') {
-    event.respondWith(loadPage(request))
+    if (url.pathname === '/work' || url.pathname === SHELL) event.respondWith(loadPage(request))
   } else if (url.pathname.startsWith('/assets/') || url.pathname === '/favicon.svg') {
     event.respondWith(loadAsset(request))
   }
@@ -136,7 +163,7 @@ self.addEventListener('fetch', (event) => {
  * the tracker is served by the main config at /work/.
  */
 export default defineConfig({
-  plugins: [react(), tailwindcss(), workServiceWorker()],
+  plugins: [react(), tailwindcss(), workServiceWorker(), apiDocs()],
   // public/ was already copied by the main build.
   publicDir: false,
   build: {

@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
 import { headTags, site, sitemapXml } from './src/seo.ts'
+import { renderDocs } from './src/work/api/docs.ts'
+import { openapiJson } from './src/work/api/openapi.ts'
 
 /**
  * The private task tracker lives at /work. This config serves it in dev; its
@@ -78,10 +80,26 @@ function workRoute(): Plugin {
     res.setHeader('Location', '/work/')
     res.end()
   }
+  // The API docs are written to dist by the /work build; in dev, render them on request.
+  const docs = (
+    req: { url?: string },
+    res: { setHeader(name: string, value: string): void; end(body: string): void },
+    next: () => void,
+  ) => {
+    const path = req.url?.split('?')[0]
+    if (path === '/work/api/' || path === '/work/api/index.html') {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.end(renderDocs())
+    } else if (path === '/work/api/openapi.json') {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.end(openapiJson())
+    } else next()
+  }
   return {
     name: 'work-route',
     configureServer(server) {
       server.middlewares.use(redirect)
+      server.middlewares.use(docs)
     },
     configurePreviewServer(server) {
       server.middlewares.use(redirect)

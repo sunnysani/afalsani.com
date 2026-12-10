@@ -1,4 +1,4 @@
-import type { LINK_TYPES, STATUSES } from './config'
+import type { LINK_TYPES, STATUSES } from './constants'
 
 export type Status = (typeof STATUSES)[number]
 export type LinkType = (typeof LINK_TYPES)[number]

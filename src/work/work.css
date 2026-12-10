@@ -5,6 +5,8 @@
 @import "../styles/theme.css";
 
 @source ".";
+/* The API under ./api is server code and docs, not markup for this page. */
+@source not "./api";
 
 @theme {
   --color-danger: #b3261e;
