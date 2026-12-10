@@ -2,32 +2,22 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1A1C21" />
+    <!-- Title, description, Open Graph, canonical and JSON-LD are generated
+         from src/seo.ts by the seo-head plugin in vite.config.ts. -->
     <title>Naufal Sani — Software Engineer</title>
-    <meta
-      name="description"
-      content="Naufal Sani — software engineer building thoughtful, performant products. Selected work, experience, and ways to get in touch."
-    />
-    <meta property="og:title" content="Naufal Sani — Software Engineer" />
-    <meta
-      property="og:description"
-      content="Software engineer building thoughtful, performant products. Selected work and experience."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://afalsani.com/" />
-    <meta property="og:image" content="https://afalsani.com/portrait.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Naufal Sani — Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Software engineer building thoughtful, performant products. Selected work and experience."
-    />
-    <meta name="twitter:image" content="https://afalsani.com/portrait.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- Scroll-reveal only hides content when JS is running, so the page stays
+         fully readable for crawlers and no-JS visitors. -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Prerendered at build time by scripts/prerender.mjs, then hydrated. -->
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

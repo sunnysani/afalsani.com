@@ -1,7 +1,7 @@
 /**
  * Monogram mark — an "N" whose diagonal carries the single accent stroke.
  * Reused as the favicon (see public/favicon.svg). `currentColor` drives the
- * uprights so it inherits text color; the diagonal stays brand pink.
+ * uprights so it inherits text color; the diagonal stays sea blue. (The favicon inverts this onto a blue tile.)
  */
 export function LogoMark({ className = '' }: { className?: string }) {
   return (

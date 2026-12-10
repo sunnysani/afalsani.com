@@ -2,27 +2,34 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 
 @theme {
-  /* Palette — soft dark canvas, warm pink accent used sparingly */
-  --color-bg: #1a1c21;
-  --color-bg-soft: #20232a;
-  --color-surface: #262931;
-  --color-surface-hover: #2e313a;
-  --color-foreground: #eef0f3;
-  --color-muted: #a6a7b0;
-  --color-faint: #8f909c;
-  --color-border: rgba(255, 255, 255, 0.09);
-  --color-border-strong: rgba(255, 255, 255, 0.15);
+  /* Palette — pale, slightly cool paper; navy ink; one sea blue. Flat colour
+     only: no glows, no gradients. */
+  --color-bg: #f7fafc;
+  --color-bg-soft: #edf3f7;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f2f7fa;
+  --color-foreground: #0c2233;
+  --color-muted: #425b6b;
+  --color-faint: #567080;
+  --color-border: rgba(12, 34, 51, 0.1);
+  --color-border-strong: rgba(12, 34, 51, 0.2);
 
-  --color-primary: #ff2563;
-  --color-primary-soft: #ff6f93;
-  --color-primary-dim: rgba(255, 37, 99, 0.12);
+  --color-primary: #0b6aa3;
+  --color-primary-strong: #08537f;
+  --color-primary-dim: rgba(11, 106, 163, 0.09);
+  --color-on-primary: #ffffff;
+
+  /* The sea itself — the wave layers, back to front, and the band they feed */
+  --color-sea-light: #b9deef;
+  --color-sea-mid: #5aacd6;
+  --color-sea: #0b6aa3;
 
   --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-mono: "Plus Jakarta Sans Variable", system-ui, sans-serif;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 * {
@@ -31,6 +38,8 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--color-bg);
 }
 
 body {
@@ -45,7 +54,7 @@ body {
 
 ::selection {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 /* Visible keyboard focus across all interactive elements */
@@ -57,90 +66,130 @@ body {
 :focus:not(:focus-visible) {
   outline: none;
 }
-
-/* Subtle scrollbar tuned to the dark theme */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-surface-hover);
-  border-radius: 9999px;
-  border: 2px solid var(--color-bg);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #26262c;
+/* On the blue bands a blue ring would vanish */
+.on-sea :focus-visible {
+  outline-color: #fff;
 }
 
-/* Soft section label — calm muted text, single small accent dot */
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--color-muted);
-}
-.label::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 9999px;
+/* Keyboard users can jump past the nav; invisible until focused */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  transform: translateY(-200%);
+  border-radius: var(--radius-md);
   background: var(--color-primary);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+.skip-link:focus-visible {
+  transform: none;
+  border-radius: var(--radius-md);
 }
 
-/* Gradient sweep on the hero name — foreground fading into the accent.
-   Applied to the whole heading (w-fit) so it flows across both lines. */
-.text-gradient {
-  background: linear-gradient(
-    125deg,
-    var(--color-foreground) 92%,
-    var(--color-primary-soft) 94%,
-    var(--color-primary) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@layer components {
+  /* Small caps-style label above headings and groups */
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  /* Flat tag used for stacks and skills */
+  .pill {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 0.1875rem 0.5625rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--color-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-strong);
+  }
+  .btn-outline {
+    border-color: var(--color-border-strong);
+    color: var(--color-foreground);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
 }
 
-/* Faint blueprint grid behind the hero, masked so it dissolves downward */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 52px 52px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 90% 70% at 50% 0%,
-    black 25%,
-    transparent 75%
-  );
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 25%, transparent 75%);
+/* The wave. Each layer is an SVG twice the viewport wide holding a whole
+   number of crests per half, so sliding it by -50% loops with no seam. The
+   back layers also rise and fall a few pixels; the front one stays level so
+   it always meets the solid band beneath it. */
+.waves {
+  position: relative;
+  overflow: hidden;
+}
+.wave-layer {
+  position: absolute;
+  inset: 0;
+}
+.wave-bob {
+  animation: wave-bob 6s ease-in-out infinite alternate;
+}
+.wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave-drift linear infinite;
+  will-change: transform;
+}
+@keyframes wave-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes wave-bob {
+  to {
+    transform: translateY(6px);
+  }
 }
 
-/* Warm glow under primary CTAs so they read as the page's main action */
-.btn-glow {
-  box-shadow: 0 10px 34px -12px rgba(255, 37, 99, 0.55);
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.2s ease;
-}
-.btn-glow:hover {
-  box-shadow: 0 16px 44px -12px rgba(255, 37, 99, 0.7);
-}
-
-/* Scroll-reveal: starts hidden, .is-visible slides/fades in */
-.reveal {
+/* Scroll-reveal: hidden until .is-visible slides/fades it in. Gated on the
+   `js` class (set inline in index.html) so the prerendered page is fully
+   visible to crawlers and anyone browsing without JavaScript. */
+.js .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
+    opacity 0.5s ease,
+    transform 0.5s ease;
   will-change: opacity, transform;
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -149,7 +198,7 @@ body {
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -158,24 +207,7 @@ body {
 }
 .hero-line {
   opacity: 0;
-  animation: hero-rise 0.6s ease forwards;
-}
-
-/* Gentle scroll cue bob */
-@keyframes hero-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translateY(4px);
-    opacity: 1;
-  }
-}
-.hero-bob {
-  display: inline-block;
-  animation: hero-bob 2.4s ease-in-out infinite;
+  animation: hero-rise 0.5s ease forwards;
 }
 
 /* Modal showcase */
@@ -208,14 +240,17 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .hero-line,
-  .hero-bob {
+  .hero-line {
     opacity: 1;
+    animation: none;
+  }
+  .wave,
+  .wave-bob {
     animation: none;
   }
   .overlay-in,

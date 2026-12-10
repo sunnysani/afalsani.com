@@ -9,10 +9,7 @@ function StackPills({ stack }: { stack: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {stack.map((tech) => (
-        <li
-          key={tech}
-          className="rounded-full border border-border px-3 py-1 text-xs text-faint"
-        >
+        <li key={tech} className="pill">
           {tech}
         </li>
       ))}
@@ -31,7 +28,7 @@ export function Projects() {
 
   return (
     <section id="work" className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-      <SectionHeading index="03" label="Selected Work" title="Things I've built" />
+      <SectionHeading label="Selected Work" title="Things I've built" />
 
       {/* Featured — alternating image / text, the visual climax of the scroll */}
       <div className="space-y-16 md:space-y-28">
@@ -48,10 +45,14 @@ export function Projects() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`Open ${p.title} showcase`}
-                  className="group block w-full overflow-hidden rounded-lg border border-border transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_48px_-12px_rgba(255,37,99,0.28)]"
+                  className="group block w-full overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-300 hover:border-primary"
                 >
-                  <div className="aspect-[16/10] w-full bg-bg-soft transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-                    <ShotImage shot={p.shots[0]} fit="contain" />
+                  <div className="aspect-[16/10] w-full bg-surface transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                    <ShotImage
+                      shot={p.shots[0]}
+                      fit="contain"
+                      alt={`${p.title} — ${p.shots[0].caption}`}
+                    />
                   </div>
                 </button>
               </Reveal>
@@ -63,10 +64,13 @@ export function Projects() {
                 <h3 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
                   {p.title}
                 </h3>
-                <p className="mt-3 max-w-md leading-relaxed text-muted">{p.problem}</p>
+                <p className="mt-3 max-w-md text-lg leading-relaxed text-foreground/90">
+                  {p.problem}
+                </p>
+                <p className="mt-3 max-w-md leading-relaxed text-muted">{p.detail}</p>
                 {p.status && (
-                  <span className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-primary-dim px-3 py-1 text-xs font-medium text-primary-soft">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="mt-5 inline-flex items-center gap-1.5 rounded-sm bg-primary-dim px-2.5 py-1 text-xs font-semibold text-primary">
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
                     {p.status}
                   </span>
                 )}
@@ -76,10 +80,14 @@ export function Projects() {
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
-                  className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
+                  aria-label={`View ${p.title} showcase`}
+                  className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-strong"
                 >
                   View showcase
-                  <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
                     →
                   </span>
                 </button>
@@ -99,19 +107,23 @@ export function Projects() {
               className="group flex h-full w-full flex-col gap-4 bg-surface p-6 text-left transition-colors duration-300 hover:bg-surface-hover"
             >
               <div className="aspect-[16/10] w-full overflow-hidden rounded-md border border-border-strong bg-bg-soft">
-                <ShotImage shot={p.shots[0]} fit="contain" />
+                {/* Decorative here — the card's own text names the project */}
+                <ShotImage shot={p.shots[0]} fit="contain" alt="" />
               </div>
               <div>
-                <p className="text-xs text-muted">{p.context}</p>
+                <p className="text-xs text-muted">
+                  {p.context} <span className="text-faint">· {p.year}</span>
+                </p>
                 <h3 className="mt-1 text-lg font-semibold tracking-tight transition-colors group-hover:text-primary">
                   {p.title}
                 </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.detail}</p>
               </div>
-              <div className="mt-auto flex items-center justify-between gap-3">
+              <div className="mt-auto flex items-end justify-between gap-3">
                 <StackPills stack={p.stack} />
                 <span
                   aria-hidden
-                  className="text-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                  className="pb-1 text-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary"
                 >
                   →
                 </span>

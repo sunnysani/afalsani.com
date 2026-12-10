@@ -30,23 +30,23 @@ export function ResumeModal({ open, onClose }: Props) {
 
   return (
     <div
-      className="overlay-in fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm sm:p-8"
+      className="overlay-in fixed inset-0 z-[100] flex items-center justify-center bg-foreground/50 p-4 sm:p-8"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Résumé"
     >
       <div
-        className="panel-in flex h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-border bg-bg-soft shadow-2xl"
+        className="panel-in flex h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border px-6 py-4">
-          <h3 className="text-lg font-semibold tracking-tight">Résumé</h3>
+          <h2 className="text-lg font-semibold tracking-tight">Résumé</h2>
           <div className="flex items-center gap-2">
             <a
               href={profile.resumeUrl}
               download
-              className="rounded-full border border-border px-4 py-2 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+              className="btn btn-outline px-4 py-2"
             >
               Download
             </a>
@@ -54,7 +54,7 @@ export function ResumeModal({ open, onClose }: Props) {
               ref={closeRef}
               onClick={onClose}
               aria-label="Close"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-primary hover:text-primary sm:h-9 sm:w-9"
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-primary hover:text-primary sm:h-9 sm:w-9"
             >
               ✕
             </button>
@@ -63,7 +63,7 @@ export function ResumeModal({ open, onClose }: Props) {
         <object
           data={`${profile.resumeUrl}#view=FitH`}
           type="application/pdf"
-          className="min-h-0 flex-1 bg-bg"
+          className="min-h-0 flex-1 bg-bg-soft"
           aria-label="Résumé PDF"
         >
           {/* Fallback for browsers/mobile that can't inline-render PDFs */}
@@ -73,7 +73,7 @@ export function ResumeModal({ open, onClose }: Props) {
               href={profile.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-white"
+              className="btn btn-primary px-6 py-3"
             >
               Open résumé in a new tab →
             </a>

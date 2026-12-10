@@ -5,35 +5,56 @@ export const profile = {
   availability: 'Open to new opportunities',
   current: 'Shopee',
   past: ['EY', 'Samsung', 'Traveloka'],
-  tagline:
-    'I build where business and engineering meet — products that ship and hold up in the real world.',
-  intro:
-    'I work best where business and engineering meet — turning ambiguous requirements into ' +
-    'products people depend on day to day. I care about the fundamentals: clean, scalable code ' +
-    'and the small details that make software feel effortless to use. I like shipping early, ' +
-    'learning from real usage, and improving from there.',
-  aiming: [
-    'Software that makes real work simpler for the people and businesses who depend on it',
-    'Engineering that turns into outcomes — adoption, cost saved, time back — not just shipped features',
-  ],
+  tagline: 'I build web and mobile products with React, TypeScript and Flutter.',
+  // Lead paragraph of the About section, set large.
+  intro: 'I build products end to end, from first idea to something people use every day.',
+  // Supporting paragraph: the track record in one breath.
+  story:
+    'Currently on account and notifications at Shopee. Before that I led the web team ' +
+    "behind Toyota's dealer platform, shipped Telematics to 30,000+ drivers, and launched " +
+    'Tokkoo, my own offline POS app.',
+  aiming: ['Software that makes real work simpler', 'Outcomes over shipped features'],
   closing: "Let's build something worth shipping.",
   // Scannable proof points surfaced in the hero — the numbers a recruiter
   // would otherwise have to dig out of the experience section.
   stats: [
     { value: '4+', label: 'years shipping software' },
-    { value: '30k+', label: 'drivers on Telematics I built' },
+    { value: '30k+', label: 'drivers on my Telematics features' },
     { value: '3,000+', label: 'Toyota outlets on my team’s platform' },
-    { value: '50+', label: 'Samsung TV models shipped worldwide' },
+    { value: '50+', label: 'Samsung TV models shipped' },
   ],
   // Grouped so the stack reads at a glance.
   skills: [
-    { group: 'Web', items: ['ReactJS', 'TypeScript', 'TanStack Query', 'Tailwind CSS'] },
-    { group: 'Mobile', items: ['Flutter', 'Firebase', 'App Store & Play releases'] },
+    { group: 'Web', items: ['React', 'TypeScript', 'TanStack Query', 'Tailwind CSS'] },
+    {
+      group: 'Mobile',
+      items: ['Flutter', 'Firebase', 'Google Maps', 'App Store & Play releases'],
+    },
     {
       group: 'Backend & Cloud',
-      items: ['Java Spring Boot', 'PostgreSQL', 'AWS', 'Azure', 'Terraform'],
+      items: [
+        'Java Spring Boot',
+        'Go',
+        'PostgreSQL',
+        'AWS',
+        'Azure',
+        'Docker',
+        'Kubernetes',
+        'Terraform',
+      ],
     },
   ],
+  education: {
+    school: 'Universitas Indonesia',
+    degree: 'Bachelor of Computer Science',
+    year: '2023',
+    note: 'Teaching assistant for Computer Networks',
+  },
+  certification: {
+    name: 'Samsung Professional Software Engineer',
+    issuer: 'Samsung',
+    note: 'Earned at Samsung Research Indonesia',
+  },
   email: 'naufal.sani2001@gmail.com',
   resumeUrl: '/Resume.pdf',
   portrait: '/portrait.jpg',
@@ -59,10 +80,9 @@ export const experiences: Experience[] = [
     role: 'Software Engineer (Web)',
     period: 'Feb 2025 — Present',
     summary:
-      "Builds and maintains the Notification module across Shopee's customer-facing web " +
-      'platform and its internal tooling, and uses AI agents to turn dense specs into ' +
-      'ship-ready documentation.',
-    stack: ['ReactJS', 'TypeScript', 'AI Agents'],
+      'Web experiences inside the Shopee app for the User, Account and Notification domain. ' +
+      'Use AI agents to speed up technical documentation.',
+    stack: ['React', 'TypeScript', 'AI Agents'],
   },
   {
     company: 'Ernst & Young',
@@ -70,20 +90,18 @@ export const experiences: Experience[] = [
     role: 'Senior Software Engineer (Web & Mobile)',
     period: 'Apr 2024 — Feb 2025',
     summary:
-      'Acting lead of a six-person web team behind the platform serving 3,000+ Toyota ' +
-      'dealerships, and shipped the Telematics experience in the mTOYOTA app now used by ' +
-      '30,000+ drivers.',
-    stack: ['ReactJS', 'TanStack Query', 'Flutter'],
+      'Acting lead of a six-person web team on the platform used by 3,000+ Toyota dealer ' +
+      'outlets. Built Telematics in the mTOYOTA app, now used by 30,000+ drivers.',
+    stack: ['React', 'TanStack Query', 'Flutter'],
   },
   {
-    company: 'Samsung Research',
+    company: 'Samsung Research Indonesia',
     href: 'https://www.samsung.com/id/srin',
     role: 'Software Engineer (TV)',
     period: 'Jul 2023 — Apr 2024',
     summary:
-      "Helped bring living rooms to life through Ambient and Art Mode display features " +
-      "across 50+ QLED sets and Samsung's 'The Frame' TVs worldwide. Certified Samsung " +
-      'Professional Software Engineer.',
+      'Ambient Mode and Art Mode across 50+ QLED and The Frame models, shipped to 120+ ' +
+      'countries. Certified Samsung Professional Software Engineer.',
     stack: ['Tizen', 'C#', '.NET'],
   },
   {
@@ -92,9 +110,8 @@ export const experiences: Experience[] = [
     role: 'Intern Software Engineer (Mobile)',
     period: 'Apr 2023 — Jul 2023',
     summary:
-      'Built the version-management setup for Grumpy Royal, a game-based learning app, in ' +
-      'Flutter and Firebase, collaborating with a UK-based team across time zones via async ' +
-      'and live workflows.',
+      'Version management for Grumpy Royal, a learn-to-code app, in Flutter and Firebase ' +
+      'with a UK-based team.',
     stack: ['Flutter', 'Firebase'],
   },
   {
@@ -103,9 +120,8 @@ export const experiences: Experience[] = [
     role: 'Intern Software Engineer (Backend)',
     period: 'Aug 2022 — Dec 2022',
     summary:
-      'Cut infrastructure costs up to 40% and doubled build speed by migrating seven ' +
-      'microservices from EC2 to AWS ECS, then helped build International Connectivity, ' +
-      'used by hundreds of thousands across Southeast Asia.',
+      'Migrated seven microservices from EC2 to AWS ECS: up to 40% lower infra cost, 2× ' +
+      'faster builds.',
     stack: ['Java Spring Boot', 'AWS', 'Terraform', 'PostgreSQL'],
   },
   {
@@ -114,9 +130,8 @@ export const experiences: Experience[] = [
     role: 'Intern Software Engineer (Odoo)',
     period: 'Feb 2022 — Apr 2022',
     summary:
-      'Built custom Odoo modules for sales reporting and inventory — automated alerts, ' +
-      'CRON jobs, role-based access — and turned business needs into clear data-flow ' +
-      'diagrams the whole team could follow.',
+      'Custom Odoo modules for sales reporting and inventory, with automated alerts, ' +
+      'scheduled jobs and role-based access.',
     stack: ['Odoo', 'PostgreSQL'],
   },
 ]
@@ -134,7 +149,8 @@ export type Project = {
   title: string
   year: string
   problem: string // one-line hook shown on the card
-  detail: string // the hard part / what was built, shown in the modal
+  detail: string // what was built — shown on featured cards and in the modal
+  highlights?: string[] // the hard parts, listed in the modal
   role?: string
   impact?: string
   status?: string // single accent pill, e.g. "Live", "30k+ users"
@@ -154,16 +170,20 @@ export const projects: Project[] = [
     context: 'Tokkoo · Mobile POS',
     title: 'Tokkoo — Offline Cashier',
     year: '2025',
-    problem: 'A fast, offline-first point of sale for every business.',
+    problem: 'Offline-first point of sale for small businesses.',
     detail:
-      'A point-of-sale app for every kind of business — manage products, take orders, accept ' +
-      'payments, and print receipts, all working fully offline. Built for anywhere: it ' +
-      'supports every currency and 50+ languages. Designed and built end to end, and ' +
-      'shipped to the Play Store.',
+      'Products, orders, payments and receipt printing, all offline. Every currency, 50+ ' +
+      'languages. Designed, built and shipped solo.',
+    highlights: [
+      'Works fully offline',
+      'ESC/POS receipt printing over Bluetooth and EDC terminals',
+      'Purchase validation on AWS Lambda, DynamoDB and Play Billing',
+      '50+ languages, regional pricing in 143 Play markets',
+    ],
     role: 'Solo — design & engineering',
     impact: 'Live on Google Play',
     status: 'Live',
-    stack: ['Flutter', 'AWS'],
+    stack: ['Flutter', 'AWS Lambda', 'DynamoDB'],
     href: 'https://tokkoo.app',
     links: [
       { label: 'Website', href: 'https://tokkoo.app' },
@@ -190,15 +210,19 @@ export const projects: Project[] = [
     context: 'Toyota · mTOYOTA App',
     title: 'Vehicle Telematics',
     year: '2024',
-    problem: "Bringing live vehicle data to every owner's phone.",
+    problem: "Live vehicle data on every owner's phone.",
     detail:
-      'Designed and built the Telematics experience inside the mTOYOTA app — live vehicle ' +
-      'status, driving insights, and trip history — shipped to both the App Store and ' +
-      'Google Play.',
+      'The Telematics experience in the mTOYOTA app: live vehicle status, driving insights ' +
+      'and trip history, on iOS and Android.',
+    highlights: [
+      'Live location, tracking and geofences on Google Maps',
+      'Notification flows with event triggers and deep links',
+      'Telematics business rules turned into app logic and specs',
+    ],
     role: 'Solution Developer · EY',
     impact: 'In the hands of 30,000+ active drivers',
     status: '30k+ users',
-    stack: ['Flutter'],
+    stack: ['Flutter', 'Google Maps'],
     links: [
       {
         label: 'Google Play',
@@ -218,14 +242,14 @@ export const projects: Project[] = [
     context: 'Toyota · Dealer App',
     title: 'DXMI — Dealer Platform',
     year: '2024',
-    problem: 'One platform to run 3,000+ dealer outlets nationwide.',
+    problem: 'One platform for 3,000+ dealer outlets.',
     detail:
-      'As acting lead of a six-person web team, maintained and evolved the platform used ' +
-      'daily across Toyota dealerships in Indonesia — from sales workflows to reporting.',
+      'Led the six-person web team on the platform Toyota dealers use daily for sales, test ' +
+      'drives, after-sales and reporting.',
     role: 'Solution Developer (Lead Web Developer) · EY',
     impact: 'Used across 3,000+ outlets nationally',
     status: '3,000+ outlets',
-    stack: ['ReactJS', 'TanStack Query'],
+    stack: ['React', 'TanStack Query'],
     featured: true,
     shots: [
       { src: '/projects/dxmi/dxmi-login.webp', caption: 'Sign in' },
@@ -246,10 +270,10 @@ export const projects: Project[] = [
     context: 'Traveloka · Backend',
     title: 'Microservice Migration',
     year: '2022',
-    problem: 'Cutting infra cost without slowing the team down.',
+    problem: 'Lower infra cost, faster builds.',
     detail:
-      'Migrated seven microservices from EC2 Auto Scaling to AWS ECS — up to 40% lower ' +
-      'infrastructure cost and roughly 2× faster builds.',
+      'Seven microservices moved from EC2 to AWS ECS with Terraform: up to 40% lower cost, ' +
+      '2× faster builds.',
     role: 'Software Engineer · Traveloka',
     status: '−40% cost',
     stack: ['AWS', 'Terraform', 'Java Spring Boot'],
@@ -266,10 +290,8 @@ export const projects: Project[] = [
     context: 'Samsung · Smart TV',
     title: 'Ambient & Art Mode',
     year: '2023',
-    problem: 'Turning idle TVs into ambient art.',
-    detail:
-      "Contributed display features — Ambient Mode and Art Mode — shipping across 50+ " +
-      "QLED/Neo QLED sets and the 'The Frame' lineup, deployed internationally.",
+    problem: 'Idle TVs as ambient art.',
+    detail: 'Ambient Mode and Art Mode on 50+ QLED and The Frame models, in 120+ countries.',
     role: 'Software Engineer · Samsung',
     status: '50+ models',
     stack: ['Tizen', 'C#', '.NET'],
@@ -283,10 +305,8 @@ export const projects: Project[] = [
     context: 'Cofounderie · Mobile',
     title: 'Grumpy Royal',
     year: '2023',
-    problem: 'A game-based learning app, built with a UK team.',
-    detail:
-      'Built the version-management configuration for Grumpy Royal in Flutter and Firebase, ' +
-      'collaborating with overseas developers across time zones.',
+    problem: 'A learn-to-code game, built with a UK team.',
+    detail: 'Version management for Grumpy Royal in Flutter and Firebase.',
     role: 'Software Engineer · Cofounderie',
     stack: ['Flutter', 'Firebase'],
     links: [

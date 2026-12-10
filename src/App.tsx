@@ -7,15 +7,19 @@ import { Projects } from '@components/Projects'
 import { Contact, Footer } from '@components/Contact'
 
 export default function App() {
-  // Deep links like /#work land before React renders the sections, so the
-  // browser's own fragment scroll finds nothing. Re-run it after mount.
+  // The production page is prerendered, so the browser resolves deep links
+  // like /#work on its own. In dev the sections only exist after React
+  // renders, so re-run the fragment scroll if the page is still at the top.
   useEffect(() => {
     const id = window.location.hash.slice(1)
-    if (id) document.getElementById(id)?.scrollIntoView()
+    if (id && window.scrollY === 0) document.getElementById(id)?.scrollIntoView()
   }, [])
 
   return (
     <>
+      <a href="#about" className="skip-link">
+        Skip to content
+      </a>
       <Nav />
       <main>
         <Hero />

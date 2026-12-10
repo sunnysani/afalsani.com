@@ -2,41 +2,47 @@ import { profile } from '@data/portfolio'
 import { Reveal } from '@components/Reveal'
 import { SectionHeading } from '@components/SectionHeading'
 
+const card =
+  'rounded-lg border border-border bg-surface p-5'
+const cardLabel = 'text-xs font-semibold uppercase tracking-wider text-faint'
+
 export function About() {
+  const { education, certification } = profile
+
   return (
     <section id="about" className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-      <SectionHeading index="01" label="About" title="A bit about me" />
+      <SectionHeading label="About" title="A bit about me" />
       <div className="grid gap-12 md:grid-cols-[1fr_1.4fr] md:items-start md:gap-16">
         {/* Portrait — the human anchor */}
         <Reveal>
-          <div className="relative mx-auto w-full max-w-xs md:mx-0">
-            {/* Soft accent halo behind the frame */}
-            <div
-              aria-hidden
-              className="absolute -inset-2 rounded-xl bg-gradient-to-br from-primary/25 via-transparent to-primary/5 blur-md"
-            />
-            <div className="relative overflow-hidden rounded-lg border border-border-strong">
+          <div className="mx-auto w-full max-w-xs md:mx-0">
+            <div className="overflow-hidden rounded-lg border border-border">
               <img
                 src={profile.portrait}
-                alt={profile.name}
+                alt={`Portrait of ${profile.name}`}
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
                 className="block aspect-square w-full object-cover"
               />
             </div>
-            <p className="relative mt-3 text-sm text-faint">{profile.location}</p>
+            <p className="mt-3 text-sm text-faint">{profile.location}</p>
           </div>
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="text-xl leading-relaxed text-foreground/90 md:text-2xl md:leading-relaxed">
+          <p className="text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
             {profile.intro}
           </p>
+          <p className="mt-5 leading-relaxed text-muted">{profile.story}</p>
 
           <div className="mt-8">
-            <p className="label">What I'm aiming for</p>
+            <h3 className="label">What I'm aiming for</h3>
             <ul className="mt-4 space-y-3">
               {profile.aiming.map((item) => (
                 <li key={item} className="flex gap-3 leading-relaxed text-muted">
-                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                  <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   {item}
                 </li>
               ))}
@@ -47,28 +53,42 @@ export function About() {
 
       {/* Toolbox — the stack at a glance, grouped so it scans in seconds */}
       <Reveal delay={80} className="mt-14 md:mt-20">
-        <p className="label">Toolbox</p>
+        <h3 className="label">Toolbox</h3>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {profile.skills.map((group) => (
-            <div
-              key={group.group}
-              className="rounded-lg border border-border bg-surface/50 p-5 transition-colors hover:border-border-strong"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wider text-faint">
-                {group.group}
-              </p>
+            <div key={group.group} className={card}>
+              <h4 className={cardLabel}>{group.group}</h4>
               <ul className="mt-3.5 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border px-3 py-1 text-xs text-muted"
-                  >
+                  <li key={item} className="pill">
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+      </Reveal>
+
+      {/* Credentials — the formal side, kept to two quiet cards */}
+      <Reveal delay={80} className="mt-10 md:mt-12">
+        <h3 className="label">Background</h3>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className={card}>
+            <h4 className={cardLabel}>Education</h4>
+            <p className="mt-3 font-medium text-foreground">
+              {education.degree}{' '}
+              <span className="font-normal text-faint">· {education.year}</span>
+            </p>
+            <p className="mt-1 text-sm text-muted">{education.school}</p>
+            <p className="mt-1 text-sm text-faint">{education.note}</p>
+          </div>
+          <div className={card}>
+            <h4 className={cardLabel}>Certification</h4>
+            <p className="mt-3 font-medium text-foreground">{certification.name}</p>
+            <p className="mt-1 text-sm text-muted">{certification.issuer}</p>
+            <p className="mt-1 text-sm text-faint">{certification.note}</p>
+          </div>
         </div>
       </Reveal>
     </section>

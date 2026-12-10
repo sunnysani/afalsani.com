@@ -36,8 +36,9 @@ export function Nav() {
 
   // Scroll-spy: mark the section currently in view.
   useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.id))
+    // `top` is observed too, so the highlight clears once you are back in the hero.
+    const sections = ['top', ...links.map((l) => l.id)]
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null)
     if (sections.length === 0) return
 
@@ -58,11 +59,14 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || menuOpen
-          ? 'border-b border-border bg-bg/80 backdrop-blur-md'
+          ? 'border-b border-border bg-bg/90 backdrop-blur-md'
           : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6"
+      >
         <a
           href="#top"
           aria-label={`${profile.name} — home`}
@@ -100,7 +104,7 @@ export function Nav() {
           </a>
           <a
             href={`mailto:${profile.email}`}
-            className="rounded-full border border-border-strong px-4 py-1.5 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+            className="btn btn-outline px-4 py-1.5"
           >
             Get in touch
           </a>
@@ -113,9 +117,17 @@ export function Nav() {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:text-primary md:hidden"
+          className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:text-primary md:hidden"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.8}
+            strokeLinecap="round"
+            aria-hidden
+          >
             {menuOpen ? (
               <path d="M6 6l12 12M18 6L6 18" />
             ) : (
@@ -132,6 +144,7 @@ export function Nav() {
       {/* Mobile menu panel */}
       <div
         id="mobile-menu"
+        inert={!menuOpen}
         className={`overflow-hidden border-border bg-bg/95 backdrop-blur-md transition-[max-height,opacity] duration-300 md:hidden ${
           menuOpen ? 'max-h-96 border-t opacity-100' : 'max-h-0 opacity-0'
         }`}
@@ -157,7 +170,7 @@ export function Nav() {
             <a
               href={`mailto:${profile.email}`}
               onClick={() => setMenuOpen(false)}
-              className="inline-flex rounded-full bg-primary px-4 py-2 text-sm font-medium text-white"
+              className="btn btn-primary px-4 py-2"
             >
               Get in touch
             </a>
@@ -166,7 +179,7 @@ export function Nav() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex rounded-full border border-border-strong px-4 py-2 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+              className="btn btn-outline px-4 py-2"
             >
               Résumé
             </a>

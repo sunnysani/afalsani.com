@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Source for public/og.jpg — the 1200×630 card shown when the site is shared.
+  Regenerate after editing with `sh scripts/social/render.sh` (needs Google Chrome).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-weight: 200 800;
+        src: url('../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+          format('woff2');
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f7fafc;
+        color: #0c2233;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 56px;
+        width: 100%;
+        height: 100%;
+        padding: 0 84px 150px;
+      }
+      .waves {
+        position: absolute;
+        inset: auto 0 0 0;
+        width: 100%;
+        height: 190px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 600;
+        color: #425b6b;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      h1 {
+        margin-top: 26px;
+        font-size: 108px;
+        font-weight: 600;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+      .role {
+        margin-top: 24px;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: #0b6aa3;
+      }
+      .stack {
+        margin-top: 10px;
+        font-size: 25px;
+        color: #425b6b;
+      }
+      .portrait {
+        flex: none;
+        width: 300px;
+        height: 300px;
+        border-radius: 18px;
+        border: 1px solid rgba(12, 34, 51, 0.14);
+        object-fit: cover;
+        object-position: 50% 62%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <svg class="waves" viewBox="0 0 1200 190" preserveAspectRatio="none">
+        <path fill="#b9deef" d="M0 50 Q150 14 300 50 T600 50 T900 50 T1200 50 V190 H0 Z" />
+        <path fill="#5aacd6" d="M0 84 Q75 56 150 84 T300 84 T450 84 T600 84 T750 84 T900 84 T1050 84 T1200 84 V190 H0 Z" />
+        <path fill="#0b6aa3" d="M0 118 Q50 98 100 118 T200 118 T300 118 T400 118 T500 118 T600 118 T700 118 T800 118 T900 118 T1000 118 T1100 118 T1200 118 V190 H0 Z" />
+      </svg>
+
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+            <path d="M7 25V8" stroke="#0c2233" />
+            <path d="M25 24V7" stroke="#0c2233" />
+            <path d="M7 8l18 16" stroke="#0b6aa3" />
+          </svg>
+          afalsani.com
+        </div>
+        <h1>Naufal Sani</h1>
+        <p class="role">Software Engineer</p>
+        <p class="stack">Web &amp; mobile products · React, TypeScript, Flutter</p>
+      </div>
+
+      <img class="portrait" src="../../public/portrait.jpg" alt="" />
+    </div>
+  </body>
+</html>

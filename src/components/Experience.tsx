@@ -7,7 +7,7 @@ export function Experience() {
     // Full-bleed tinted band — the one cadence break in the scroll.
     <section id="experience" className="bg-bg-soft">
       <div className="mx-auto max-w-5xl px-6 py-24 md:py-32">
-        <SectionHeading index="02" label="Experience" title="Where I've worked" />
+        <SectionHeading label="Experience" title="Where I've worked" />
         <ol className="border-t border-border">
           {experiences.map((exp, i) => (
             <Reveal as="li" key={exp.company} delay={Math.min(i, 3) * 70}>
@@ -15,7 +15,7 @@ export function Experience() {
                 <span className="flex flex-wrap items-center gap-2 self-start text-sm text-muted md:flex-col md:items-start">
                   {exp.period}
                   {exp.period.includes('Present') && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-dim px-2.5 py-0.5 text-xs font-medium text-primary-soft">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary-dim px-2 py-0.5 text-xs font-semibold text-primary">
                       <span aria-hidden className="h-1 w-1 rounded-full bg-primary" />
                       Now
                     </span>
@@ -28,7 +28,7 @@ export function Experience() {
                     <a
                       href={exp.href}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group/link inline-flex items-center gap-1 text-lg text-foreground/90 underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                     >
                       {exp.company}
@@ -45,7 +45,7 @@ export function Experience() {
                     {exp.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-full border border-border px-3 py-1 text-xs text-faint"
+                        className="pill"
                       >
                         {tech}
                       </li>
